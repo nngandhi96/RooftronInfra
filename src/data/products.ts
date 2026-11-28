@@ -112,6 +112,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "pipes",
     categoryLabel: "Pipes, Coils & Solar",
     isCode: "IS 4759 / IS 875",
+    image: "/images/products/solar-mount-structures.jpg",
     summary:
       "Hot-dip galvanised & PosMAC module mounting structures for ground-mounted and rooftop solar plants.",
     specs: [
