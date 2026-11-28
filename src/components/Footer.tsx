@@ -24,10 +24,9 @@ export function Footer({ onSelectProduct }: FooterProps) {
               {COMPANY_INFO.tagline}
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
-              Manufacturers &amp; suppliers of Pre-Engineered Buildings (PEB),
-              Colour-Coated Profile Sheets, Decking Sheets, Highway Crash
-              Barriers, Cable Trays, ERW Pipes, and Structural Steel
-              Fabrications.
+              Traders, Distributors, and Suppliers of Pre-Engineered Building
+              (PEB) Accessories, Roofing Sheets, Decking Sheets, and All Types
+              of Insulation.
             </p>
             <div className="pt-1 text-xs font-mono text-slate-300">
               CIN: {COMPANY_INFO.cin}
