@@ -209,6 +209,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "IS 8225 / ISO 354",
+    image: "/images/products/acoustic-insulation.jpg",
     summary:
       "High-NRC acoustic mineral wool slabs, perforated acoustic baffles, and noise-barrier wall liners for industrial plants.",
     specs: [
