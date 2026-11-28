@@ -88,6 +88,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "IS 277 / IS 6248",
+    image: "/images/products/shutter-profiles.jpg",
     summary:
       "Precision roll-formed galvanised and colour-coated rolling shutter laths, guide channels, and bottom locks.",
     specs: [
