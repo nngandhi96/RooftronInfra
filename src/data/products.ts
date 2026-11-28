@@ -154,6 +154,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "AS 3566 / IS 1367",
+    image: "/images/products/fasteners.jpg",
     summary:
       "Self-drilling roofing screws (SDS), EPDM washers, standing-seam clips, and high-tensile structural bolts.",
     specs: [
