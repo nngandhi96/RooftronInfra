@@ -185,6 +185,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "IS 8183 / ASTM C553",
+    image: "/images/products/thermal-insulation.jpg",
     summary:
       "Rockwool, glasswool, PUF/PIR panels, and radiant XLPE/foil under-deck thermal insulation for PEB roofs and cold storages.",
     specs: [
