@@ -262,6 +262,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "IS 4671 / ASTM C591",
+    image: "/images/products/cold-insulation.jpg",
     summary:
       "Closed-cell PUF, PIR, XPS, and elastomeric nitrile rubber insulation for cold storages, chillers, and sub-zero pipelines.",
     specs: [
