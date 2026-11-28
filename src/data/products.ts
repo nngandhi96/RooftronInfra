@@ -68,6 +68,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "IS 277 / ASTM A653",
+    image: "/images/products/deck-sheets.jpg",
     summary:
       "Embossed galvanised composite steel floor decking sheets for high-load mezzanine and multi-storey slabs.",
     specs: [
