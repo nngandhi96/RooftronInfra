@@ -2,7 +2,6 @@ export type ProductCategoryId =
   | "all"
   | "peb"
   | "roofing"
-  | "infra"
   | "pipes"
   | "insulation";
 

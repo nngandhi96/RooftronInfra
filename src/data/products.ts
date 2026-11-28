@@ -5,11 +5,10 @@ import type {
 } from "@/types/product";
 
 export const CATEGORY_FILTERS: readonly CategoryFilter[] = [
-  { id: "all", label: "All Products (11)" },
+  { id: "all", label: "All Products (9)" },
   { id: "peb", label: "PEB & Structures" },
   { id: "roofing", label: "Roofing & Cladding" },
   { id: "insulation", label: "All Types Insulation" },
-  { id: "infra", label: "Highway & Infra" },
   { id: "pipes", label: "Pipes, Coils & Solar" },
 ];
 
@@ -106,29 +105,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     applications:
       "Industrial Warehouse Gates, Commercial Showrooms, Loading Bays, Garages.",
-  },
-  {
-    id: "handrails",
-    name: "Handrails & Ladders",
-    category: "infra",
-    categoryLabel: "Highway & Infra",
-    isCode: "IS 800 / OSHA Compliant",
-    summary:
-      "Fabricated industrial tubular handrails, safety cage ladders, and modular access stairways.",
-    specs: [
-      [
-        "Pipe Specification",
-        "32 mm / 40 mm NB Heavy Duty Tubular Stanchions",
-      ],
-      ["Ladder Type", "Vertical Cage Ladders & Inclined Ship Ladders"],
-      ["Base Plate", "150x150x10 mm Pre-Drilled Gusseted Base"],
-      [
-        "Surface Protection",
-        "Hot-Dip Galvanised or Safety Yellow Epoxy Paint",
-      ],
-    ],
-    applications:
-      "Roof Access, Mezzanine Walkways, Conveyor Galleries, Water Treatment Plants.",
   },
   {
     id: "solar",
@@ -235,32 +211,6 @@ export const PRODUCTS: readonly Product[] = [
       "DG Set Enclosures, Factory Acoustic Wall Lining, Compressor Rooms, Auditoriums & Studios.",
   },
   {
-    id: "vibration-insulation",
-    name: "Vibration Insulation",
-    category: "insulation",
-    categoryLabel: "All Types Insulation",
-    isCode: "IS 3400 / DIN 53513",
-    summary:
-      "Heavy-duty elastomeric neoprene pads, spring-viscous mounts, and structural anti-vibration bearings for machinery and floors.",
-    specs: [
-      [
-        "Isolation Systems",
-        "Ribbed Neoprene / EPDM Pads, Spring Isolators & Inertia Bases",
-      ],
-      ["Load Capacity", "0.5 MPa to 7.0 MPa Heavy Industrial Static & Dynamic Loads"],
-      [
-        "Isolation Efficiency",
-        "Up to 95–98% Structure-Borne Vibration & Shock Attenuation",
-      ],
-      [
-        "Operating Temp & Spec",
-        "-25°C to +110°C | Oil, Ozone & Weather Resistant Elastomer",
-      ],
-    ],
-    applications:
-      "Heavy CNC Presses, HVAC Chillers, Industrial Blowers, Floating Floors & Bridge Bearings.",
-  },
-  {
     id: "cold-insulation",
     name: "Cold Insulation",
     category: "insulation",
@@ -314,8 +264,8 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     image: "/images/hero/slide-2-infra-construction.jpg",
     imageAlt:
       "Heavy civil and structural steel construction site at sunset with tower crane and steel columns",
-    productId: "handrails",
-    featuredLabel: "Handrails & Ladders",
+    productId: "thermal-insulation",
+    featuredLabel: "Thermal Insulation",
   },
   {
     id: "peb-engineers",
@@ -334,7 +284,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     eyebrow: "Welcome To Rooftron Infra",
     headline: "Powering Progress Through Precision-Made Steel",
     subtitle:
-      "Rooftron Infra supplies composite deck sheets, rolling shutter profiles, and thermal, acoustic, and vibration insulation.",
+      "Rooftron Infra supplies composite deck sheets, rolling shutter profiles, and thermal, acoustic, and cold insulation.",
     image: "/images/hero/slide-4-steel-welding.jpg",
     imageAlt:
       "Industrial steel fabricator welding a heavy structural I-beam with bright sparks",
