@@ -333,6 +333,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "IS 12436 / ASTM C591",
+    image: "/images/products/puf-panels.jpg",
     summary:
       "Pre-painted insulated sandwich roof and wall PUF/PIR panels with cam-lock or tongue-and-groove joints.",
     specs: [
