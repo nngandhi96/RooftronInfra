@@ -307,6 +307,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "IS 277 / IS 513 / IS 15961",
+    image: "/images/products/metal-sheets.jpg",
     summary:
       "Prime HR, CR, GI, GP, and bare Galvalume metal sheets in custom cut-to-length sizes and gauges.",
     specs: [
