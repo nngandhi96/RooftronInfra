@@ -64,6 +64,27 @@ export const IS_STANDARDS = [
   },
 ] as const;
 
+export const MISSION_VISION = [
+  {
+    id: "mission",
+    eyebrow: "Our Purpose",
+    title: "Mission",
+    accentClass: "border-t-safety-500",
+    eyebrowClass: "text-safety-600",
+    statement:
+      "Our mission is to supply the innovative & high quality roofing and insulation products and other accessories that shape the way we live and build in the future, with care for the people who make them, the people who use them and the world we all depend on.",
+  },
+  {
+    id: "vision",
+    eyebrow: "Future Outlook",
+    title: "Vision",
+    accentClass: "border-t-roofblue-600",
+    eyebrowClass: "text-roofblue-600",
+    statement:
+      "Our vision is to support in the world of Metal building systems & dry constructions by supplying smarter components/accessories, roofing & insulation products. Our wish is to be the most trusted supplier in dry constructions and metal building systems for a better world.",
+  },
+] as const;
+
 export const FOOTER_PEB_LINKS = [
   { productId: "sheds", label: "Industrial Sheds & Warehouses" },
   { productId: "roof-sheets", label: "Colour-Coated Roof Sheets" },

@@ -1,4 +1,8 @@
-import { COMPANY_INFO, OPERATIONAL_PILLARS } from "@/data/company";
+import {
+  COMPANY_INFO,
+  MISSION_VISION,
+  OPERATIONAL_PILLARS,
+} from "@/data/company";
 
 export function CorporateProfile() {
   return (
@@ -108,6 +112,28 @@ export function CorporateProfile() {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Mission & Vision */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 pt-8 border-t border-steel-200">
+          {MISSION_VISION.map((item) => (
+            <div
+              key={item.id}
+              className={`bg-white border border-steel-200 border-t-2 ${item.accentClass} p-6 rounded-[2px]`}
+            >
+              <span
+                className={`text-[11px] font-bold uppercase tracking-widest ${item.eyebrowClass} block mb-1`}
+              >
+                {item.eyebrow}
+              </span>
+              <h3 className="font-display font-extrabold text-2xl text-navy-900 uppercase tracking-tight mb-3">
+                {item.title}
+              </h3>
+              <p className="text-sm text-steel-700 leading-relaxed">
+                {item.statement}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
