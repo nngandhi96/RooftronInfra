@@ -537,6 +537,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "ASTM C1224 / Reflective",
+    image: "/images/products/bubble-insulation.webp",
     summary:
       "Single and double-layer air-bubble polyethylene radiant heat barrier laminated with pure aluminium foil on both sides.",
     specs: [
