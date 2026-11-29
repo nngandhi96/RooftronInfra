@@ -362,6 +362,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "pipes",
     categoryLabel: "Pipes, Coils & Solar",
     isCode: "IS 811 / IS 1161 / IS 4923",
+    image: "/images/products/purlins-pipes.jpg",
     summary:
       "Cold-formed galvanised Z & C purlins along with ERW round, square, and rectangular structural pipes.",
     specs: [
