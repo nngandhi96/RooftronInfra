@@ -588,6 +588,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "ASTM C1427 / Fire Retardant",
+    image: "/images/products/xlpe.jpg",
     summary:
       "Cross-linked closed-cell polyethylene foam insulation rolls with aluminium foil facing and self-adhesive backing.",
     specs: [
