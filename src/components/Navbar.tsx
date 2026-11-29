@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { COMPANY_INFO } from "@/data/company";
-import { PRODUCTS } from "@/data/products";
+import { CORE_PRODUCT_IDS, PRODUCTS } from "@/data/products";
 import { ProductIcon } from "@/components/icons/ProductIcon";
 import { RooftronLogo } from "@/components/icons/RooftronLogo";
 
@@ -10,22 +10,47 @@ interface NavbarProps {
   onSelectProduct: (productId: string) => void;
 }
 
+const CORE_PRODUCTS = CORE_PRODUCT_IDS.flatMap((id) => {
+  const match = PRODUCTS.find((p) => p.id === id);
+  return match ? [match] : [];
+});
+
 export function Navbar({ onSelectProduct }: NavbarProps) {
+  const headerRef = useRef<HTMLElement>(null);
+  const [isCoreMenuOpen, setIsCoreMenuOpen] = useState(false);
   const [isMegaMenuOpen, setIsMegaMenuOpen] = useState(false);
   const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+  const [isMobileCoreOpen, setIsMobileCoreOpen] = useState(false);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
+        setIsCoreMenuOpen(false);
+        setIsMegaMenuOpen(false);
+      }
+    }
+    function handleClickOutside(e: MouseEvent) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(e.target as Node)
+      ) {
+        setIsCoreMenuOpen(false);
         setIsMegaMenuOpen(false);
       }
     }
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-white border-b border-steel-200 shadow-sm">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 bg-white border-b border-steel-200 shadow-sm"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Custom Brand Logo Recreated from Rooftron Emblem */}
@@ -60,22 +85,87 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
             >
               About
             </a>
-            <a
-              href="#products"
-              className="text-sm font-semibold text-steel-900 hover:text-roofblue-600 transition-colors"
+
+            {/* Core Products Vertical Dropdown */}
+            <div
+              className="relative group"
+              onMouseEnter={() => {
+                setIsCoreMenuOpen(true);
+                setIsMegaMenuOpen(false);
+              }}
+              onMouseLeave={() => setIsCoreMenuOpen(false)}
             >
-              Core Products
-            </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMegaMenuOpen(false);
+                  setIsCoreMenuOpen((prev) => !prev);
+                }}
+                aria-expanded={isCoreMenuOpen}
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel-900 group-hover:text-roofblue-600 py-7 transition-colors cursor-pointer"
+              >
+                Core Products
+                <svg
+                  className={`w-4 h-4 text-steel-700 group-hover:text-roofblue-600 transition-transform ${
+                    isCoreMenuOpen ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="square"
+                    strokeWidth="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              {isCoreMenuOpen && (
+                <div className="absolute left-0 top-full w-72 bg-navy-950 border border-navy-800 border-t-2 border-t-safety-500 shadow-2xl z-50 max-h-[75vh] overflow-y-auto divide-y divide-white/10">
+                  {CORE_PRODUCTS.map((product) => (
+                    <button
+                      key={product.id}
+                      type="button"
+                      onClick={() => {
+                        setIsCoreMenuOpen(false);
+                        onSelectProduct(product.id);
+                      }}
+                      className="w-full text-left px-5 py-3 text-sm text-slate-200 hover:bg-navy-900 hover:text-safety-400 transition-colors cursor-pointer flex items-center justify-between group/item"
+                    >
+                      <span>{product.name}</span>
+                      <span className="text-slate-500 group-hover/item:text-safety-400 text-xs">
+                        &rsaquo;
+                      </span>
+                    </button>
+                  ))}
+                  <a
+                    href="#products"
+                    onClick={() => setIsCoreMenuOpen(false)}
+                    className="block px-5 py-3 text-xs font-bold uppercase tracking-wider text-safety-400 hover:bg-navy-900 hover:text-white transition-colors"
+                  >
+                    View All {PRODUCTS.length} Products &rarr;
+                  </a>
+                </div>
+              )}
+            </div>
 
             {/* Products Mega-Menu Trigger */}
             <div
               className="relative group"
-              onMouseEnter={() => setIsMegaMenuOpen(true)}
+              onMouseEnter={() => {
+                setIsMegaMenuOpen(true);
+                setIsCoreMenuOpen(false);
+              }}
               onMouseLeave={() => setIsMegaMenuOpen(false)}
             >
               <button
                 type="button"
-                onClick={() => setIsMegaMenuOpen((prev) => !prev)}
+                onClick={() => {
+                  setIsCoreMenuOpen(false);
+                  setIsMegaMenuOpen((prev) => !prev);
+                }}
                 aria-expanded={isMegaMenuOpen}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-steel-900 group-hover:text-roofblue-600 py-7 transition-colors cursor-pointer"
               >
@@ -229,13 +319,52 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
             >
               About
             </a>
-            <a
-              href="#products"
-              onClick={() => setIsMobileDrawerOpen(false)}
-              className="block py-2 text-sm font-semibold border-b border-navy-800"
-            >
-              Core Products
-            </a>
+
+            {/* Mobile Core Products Accordion */}
+            <div className="border-b border-navy-800">
+              <button
+                type="button"
+                onClick={() => setIsMobileCoreOpen((prev) => !prev)}
+                aria-expanded={isMobileCoreOpen}
+                className="w-full py-2 text-sm font-semibold flex items-center justify-between cursor-pointer"
+              >
+                <span>Core Products</span>
+                <svg
+                  className={`w-4 h-4 transition-transform ${
+                    isMobileCoreOpen ? "rotate-180" : ""
+                  }`}
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    strokeLinecap="square"
+                    strokeWidth="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+              {isMobileCoreOpen && (
+                <div className="mb-2 bg-navy-950 border border-navy-800 divide-y divide-white/10">
+                  {CORE_PRODUCTS.map((product) => (
+                    <button
+                      key={product.id}
+                      type="button"
+                      onClick={() => {
+                        setIsMobileCoreOpen(false);
+                        setIsMobileDrawerOpen(false);
+                        onSelectProduct(product.id);
+                      }}
+                      className="w-full text-left px-4 py-2.5 text-xs text-slate-200 hover:bg-navy-900 hover:text-safety-400 transition-colors cursor-pointer"
+                    >
+                      {product.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             <div className="py-2 border-b border-navy-800">
               <div className="text-xs font-bold uppercase tracking-wider text-safety-400 mb-2">
                 All Product Categories
