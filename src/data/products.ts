@@ -247,6 +247,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "IS 14246 / IS 15965",
+    image: "/images/products/roofing-cladding.jpg",
     summary:
       "Architectural wall cladding, side fascia, and trapezoidal/ribbed roofing profiles for industrial and commercial sheds.",
     specs: [
