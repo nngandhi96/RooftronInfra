@@ -421,6 +421,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "AS 3566 / IS 1367",
+    image: "/images/products/screw-fasteners.jpg",
     summary:
       "Hex-head self-drilling screws (SDS), stitch screws, and structural fasteners with EPDM bonded sealing washers.",
     specs: [
