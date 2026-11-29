@@ -626,6 +626,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "Weatherproof EPDM / PE",
+    image: "/images/products/foam-fillers.jpg",
     summary:
       "Profile-matched cross-linked polyethylene and EPDM ridge/eave foam closure strips for leak-proof roof sealing.",
     specs: [
