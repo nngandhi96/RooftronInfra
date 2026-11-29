@@ -561,6 +561,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "IS 12436 / ASTM D1622",
+    image: "/images/products/polyurethane-foam.jpg",
     summary:
       "High-insulation rigid polyurethane (PUF) slabs, pipe sections, and spray-grade foam systems for thermal sealing.",
     specs: [
