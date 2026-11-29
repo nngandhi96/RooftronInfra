@@ -72,7 +72,7 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6 whitespace-nowrap">
             <a
               href="#top"
               className="text-sm font-semibold text-steel-900 hover:text-roofblue-600 transition-colors"
@@ -84,6 +84,12 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
               className="text-sm font-semibold text-steel-900 hover:text-roofblue-600 transition-colors"
             >
               About
+            </a>
+            <a
+              href="#mission-vision"
+              className="text-sm font-semibold text-steel-900 hover:text-roofblue-600 transition-colors"
+            >
+              Mission &amp; Vision
             </a>
 
             {/* Core Products Vertical Dropdown */}
@@ -318,6 +324,13 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
               className="block py-2 text-sm font-semibold border-b border-navy-800"
             >
               About
+            </a>
+            <a
+              href="#mission-vision"
+              onClick={() => setIsMobileDrawerOpen(false)}
+              className="block py-2 text-sm font-semibold border-b border-navy-800"
+            >
+              Mission &amp; Vision
             </a>
 
             {/* Mobile Core Products Accordion */}

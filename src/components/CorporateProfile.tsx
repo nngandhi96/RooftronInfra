@@ -115,7 +115,10 @@ export function CorporateProfile() {
         </div>
 
         {/* Mission & Vision */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 pt-8 border-t border-steel-200">
+        <div
+          id="mission-vision"
+          className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10 pt-8 border-t border-steel-200 scroll-mt-24"
+        >
           {MISSION_VISION.map((item) => (
             <div
               key={item.id}
