@@ -277,6 +277,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "roofing",
     categoryLabel: "Roofing & Cladding",
     isCode: "IS 14443 / ASTM D3935",
+    image: "/images/products/polycarbonate-sheets.jpg",
     summary:
       "UV-stabilized embossed, corrugated, multiwall, and solid polycarbonate skylight sheets for natural industrial daylighting.",
     specs: [
