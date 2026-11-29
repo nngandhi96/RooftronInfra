@@ -393,6 +393,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "peb",
     categoryLabel: "PEB & Structures",
     isCode: "IS 277 / SS 304 / Al",
+    image: "/images/products/turbo-vents.jpg",
     summary:
       "Zero-electricity wind-driven rotary roof turbo ventilators for continuous factory heat and fume extraction.",
     specs: [
