@@ -47,7 +47,7 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-7">
+          <nav className="hidden lg:flex items-center gap-5 xl:gap-7 whitespace-nowrap">
             <a
               href="#top"
               className="text-sm font-semibold text-steel-900 hover:text-roofblue-600 transition-colors"
@@ -59,6 +59,12 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
               className="text-sm font-semibold text-steel-900 hover:text-roofblue-600 transition-colors"
             >
               About
+            </a>
+            <a
+              href="#products"
+              className="text-sm font-semibold text-steel-900 hover:text-roofblue-600 transition-colors"
+            >
+              Core Products
             </a>
 
             {/* Products Mega-Menu Trigger */}
@@ -221,7 +227,14 @@ export function Navbar({ onSelectProduct }: NavbarProps) {
               onClick={() => setIsMobileDrawerOpen(false)}
               className="block py-2 text-sm font-semibold border-b border-navy-800"
             >
-              About Rooftron Infra
+              About
+            </a>
+            <a
+              href="#products"
+              onClick={() => setIsMobileDrawerOpen(false)}
+              className="block py-2 text-sm font-semibold border-b border-navy-800"
+            >
+              Core Products
             </a>
             <div className="py-2 border-b border-navy-800">
               <div className="text-xs font-bold uppercase tracking-wider text-safety-400 mb-2">
