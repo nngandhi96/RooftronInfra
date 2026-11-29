@@ -716,20 +716,3 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     featuredLabel: "Solar Mount Structures",
   },
 ];
-
-export const CORE_PRODUCT_IDS: readonly string[] = [
-  "roofing-cladding",
-  "polycarbonate-sheets",
-  "metal-sheets",
-  "puf-panels",
-  "purlins-pipes",
-  "turbo-vents",
-  "screw-fasteners",
-  "wire-welded-mesh",
-  "glass-wool-insulation",
-  "rock-wool-insulation",
-  "bubble-insulation",
-  "polyurethane-foam",
-  "xlpe",
-  "foam-fillers",
-];
