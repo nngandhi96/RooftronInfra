@@ -480,6 +480,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "IS 8183 / ASTM C553",
+    image: "/images/products/glass-wool-insulation.jpg",
     summary:
       "Resin-bonded lightweight fibreglass wool rolls and boards with FSK aluminium foil facing for PEB under-deck roofing.",
     specs: [
