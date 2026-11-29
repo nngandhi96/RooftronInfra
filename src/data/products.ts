@@ -504,6 +504,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "insulation",
     categoryLabel: "All Types Insulation",
     isCode: "IS 8183 / IS 9842",
+    image: "/images/products/rock-wool-insulation.jpg",
     summary:
       "High-density basalt mineral rockwool slabs, wired mattresses, and pipe sections for fire, thermal, and acoustic control.",
     specs: [
