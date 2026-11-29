@@ -451,6 +451,7 @@ export const PRODUCTS: readonly Product[] = [
     category: "peb",
     categoryLabel: "PEB & Structures",
     isCode: "IS 1566 / IS 4948",
+    image: "/images/products/wire-welded-mesh.webp",
     summary:
       "GI and MS welded wire mesh rolls and panels for under-deck insulation support, fencing, and safety partitions.",
     specs: [
