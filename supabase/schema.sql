@@ -24,6 +24,11 @@ create index if not exists idx_boq_inquiries_created_at
 create index if not exists idx_boq_inquiries_quote_ref
   on public.boq_inquiries (quote_ref);
 
+-- Ensure schema & table privileges for Supabase API roles
+grant usage on schema public to anon, authenticated;
+grant insert on table public.boq_inquiries to anon, authenticated;
+grant select on table public.boq_inquiries to authenticated;
+
 -- Enable Row Level Security
 alter table public.boq_inquiries enable row level security;
 

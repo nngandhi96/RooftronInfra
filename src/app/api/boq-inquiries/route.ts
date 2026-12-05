@@ -10,6 +10,18 @@ function generateQuoteRef(): string {
   return `RIS-BOQ-${randomDigits}`;
 }
 
+function isPermissionOrRlsError(error: {
+  code?: string;
+  message?: string;
+}): boolean {
+  const msg = (error.message ?? "").toLowerCase();
+  return (
+    error.code === "42501" ||
+    msg.includes("permission denied") ||
+    msg.includes("row-level security")
+  );
+}
+
 function isTransientUpstreamError(error: {
   message?: string;
   details?: string;
@@ -131,6 +143,17 @@ export async function POST(request: Request) {
             code: "SUPABASE_UNREACHABLE",
           },
           { status: 503 }
+        );
+      }
+
+      if (isPermissionOrRlsError(error)) {
+        return NextResponse.json(
+          {
+            error:
+              "Online BOQ form permissions are being updated. Please submit your requirement directly via WhatsApp or Email below.",
+            code: "SUPABASE_PERMISSION_DENIED",
+          },
+          { status: 500 }
         );
       }
 
