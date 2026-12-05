@@ -75,10 +75,17 @@ export function BoqInquirySection({
       if (!response.ok) {
         const rawError =
           "error" in data && typeof data.error === "string" ? data.error : "";
-        const friendlyError =
-          !rawError || rawError.toLowerCase().includes("fetch failed")
-            ? "Unable to reach our database server right now. Please send your inquiry directly via WhatsApp or Email below, or try again in a moment."
-            : rawError;
+        const lower = rawError.toLowerCase();
+        const isUnsafeOrRaw =
+          !rawError ||
+          rawError.length > 280 ||
+          lower.includes("fetch failed") ||
+          lower.includes("<!doctype") ||
+          lower.includes("<html") ||
+          lower.includes("cloudflare");
+        const friendlyError = isUnsafeOrRaw
+          ? "Our database server is momentarily waking up or unreachable. Please try again in a few seconds, or send your inquiry directly via WhatsApp or Email below."
+          : rawError;
         setErrorMessage(friendlyError);
         return;
       }

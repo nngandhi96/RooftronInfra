@@ -10,7 +10,7 @@ function generateQuoteRef(): string {
   return `RIS-BOQ-${randomDigits}`;
 }
 
-function isNetworkFetchError(error: {
+function isTransientUpstreamError(error: {
   message?: string;
   details?: string;
 }): boolean {
@@ -22,7 +22,12 @@ function isNetworkFetchError(error: {
     combined.includes("econnrefused") ||
     combined.includes("etimedout") ||
     combined.includes("econnreset") ||
-    combined.includes("network")
+    combined.includes("network") ||
+    combined.includes("<!doctype") ||
+    combined.includes("<html") ||
+    combined.includes("cloudflare") ||
+    combined.includes("web server is down") ||
+    /\b5(0[234]|2[0-4])\b/.test(combined)
   );
 }
 
@@ -94,8 +99,10 @@ export async function POST(request: Request) {
 
     let { error } = await supabase.from("boq_inquiries").insert(record);
 
-    if (error && isNetworkFetchError(error)) {
-      await new Promise((resolve) => setTimeout(resolve, 350));
+    const retryDelaysMs = [350, 800];
+    for (const delayMs of retryDelaysMs) {
+      if (!error || !isTransientUpstreamError(error)) break;
+      await new Promise((resolve) => setTimeout(resolve, delayMs));
       ({ error } = await supabase.from("boq_inquiries").insert(record));
     }
 
@@ -109,15 +116,18 @@ export async function POST(request: Request) {
       console.error("Supabase BOQ insert error:", {
         host,
         code: error.code,
-        message: error.message,
-        details: error.details,
+        message: error.message?.slice(0, 300),
+        details: error.details?.slice(0, 300),
       });
 
-      if (isNetworkFetchError(error)) {
+      if (
+        isTransientUpstreamError(error) ||
+        error.message?.trim().startsWith("<")
+      ) {
         return NextResponse.json(
           {
             error:
-              "Unable to reach our database server right now (the Supabase project may be paused or unreachable). Please submit your inquiry directly via WhatsApp or Email below.",
+              "Our database server is momentarily waking up or unreachable. Please click 'Generate Quote Inquiry' again in a few seconds, or send your requirement directly via WhatsApp or Email below.",
             code: "SUPABASE_UNREACHABLE",
           },
           { status: 503 }
