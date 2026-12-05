@@ -68,16 +68,18 @@ export function BoqInquirySection({
         }),
       });
 
-      const data = (await response.json()) as
+      const data = (await response.json().catch(() => ({}))) as
         | BoqInquiryResponse
         | { error?: string };
 
       if (!response.ok) {
-        const message =
-          "error" in data && data.error
-            ? data.error
-            : "Unable to submit BOQ inquiry. Please try again.";
-        setErrorMessage(message);
+        const rawError =
+          "error" in data && typeof data.error === "string" ? data.error : "";
+        const friendlyError =
+          !rawError || rawError.toLowerCase().includes("fetch failed")
+            ? "Unable to reach our database server right now. Please send your inquiry directly via WhatsApp or Email below, or try again in a moment."
+            : rawError;
+        setErrorMessage(friendlyError);
         return;
       }
 
@@ -102,6 +104,29 @@ export function BoqInquirySection({
     setBoqNotes("");
     setErrorMessage(null);
     onConfirmationChange(null);
+  }
+
+  function buildFallbackLinks() {
+    const summaryLines = [
+      `Hello Rooftron Infra, please share a BOQ quote:`,
+      `Company: ${companyName.trim() || "N/A"}`,
+      `Contact Person: ${contactPerson.trim() || "N/A"}`,
+      `Phone: ${phone.trim() || "N/A"}`,
+      `Email: ${email.trim() || "N/A"}`,
+      `Delivery Location: ${siteLocation.trim() || "N/A"}`,
+      `Primary Product: ${primaryProduct || DEFAULT_BOQ_PRODUCT}`,
+      estimatedVolume.trim() ? `Volume / Area: ${estimatedVolume.trim()}` : null,
+      boqNotes.trim() ? `BOQ Notes: ${boqNotes.trim()}` : null,
+    ].filter(Boolean);
+
+    const bodyText = summaryLines.join("\n");
+    const whatsappBase = COMPANY_INFO.whatsappHref.split("?")[0];
+    const whatsappUrl = `${whatsappBase}?text=${encodeURIComponent(bodyText)}`;
+    const mailtoUrl = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
+      `BOQ Quote Inquiry - ${companyName.trim() || primaryProduct}`
+    )}&body=${encodeURIComponent(bodyText)}`;
+
+    return { whatsappUrl, mailtoUrl };
   }
 
   return (
@@ -389,14 +414,33 @@ export function BoqInquirySection({
                     />
                   </div>
 
-                  {errorMessage && (
-                    <div
-                      role="alert"
-                      className="bg-red-50 border-l-4 border-safety-600 px-4 py-3 text-xs text-red-900 rounded-[2px]"
-                    >
-                      {errorMessage}
-                    </div>
-                  )}
+                  {errorMessage && (() => {
+                    const { whatsappUrl, mailtoUrl } = buildFallbackLinks();
+                    return (
+                      <div
+                        role="alert"
+                        className="bg-red-50 border-l-4 border-safety-600 px-4 py-3 text-xs text-red-900 rounded-[2px] space-y-2.5"
+                      >
+                        <p className="font-medium">{errorMessage}</p>
+                        <div className="flex flex-wrap gap-2">
+                          <a
+                            href={whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold uppercase tracking-wider text-[11px] px-3 py-1.5 rounded-[2px] transition-colors"
+                          >
+                            Send via WhatsApp ({COMPANY_INFO.phoneDisplay})
+                          </a>
+                          <a
+                            href={mailtoUrl}
+                            className="inline-flex items-center gap-1.5 bg-navy-900 hover:bg-navy-800 text-white font-bold uppercase tracking-wider text-[11px] px-3 py-1.5 rounded-[2px] transition-colors"
+                          >
+                            Email {COMPANY_INFO.email}
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  })()}
 
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
                     <span className="text-[11px] text-steel-700">

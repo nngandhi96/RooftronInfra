@@ -1,13 +1,29 @@
 import { NextResponse } from "next/server";
 import {
+  getSupabaseConfig,
   getSupabaseServerClient,
-  isSupabaseConfigured,
 } from "@/lib/supabase/server";
 import type { BoqInquiryPayload } from "@/types/product";
 
 function generateQuoteRef(): string {
   const randomDigits = Math.floor(100000 + Math.random() * 900000);
   return `RIS-BOQ-${randomDigits}`;
+}
+
+function isNetworkFetchError(error: {
+  message?: string;
+  details?: string;
+}): boolean {
+  const combined = `${error.message ?? ""} ${error.details ?? ""}`.toLowerCase();
+  return (
+    combined.includes("fetch failed") ||
+    combined.includes("failed to fetch") ||
+    combined.includes("enotfound") ||
+    combined.includes("econnrefused") ||
+    combined.includes("etimedout") ||
+    combined.includes("econnreset") ||
+    combined.includes("network")
+  );
 }
 
 export async function POST(request: Request) {
@@ -48,11 +64,14 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!isSupabaseConfigured()) {
+    const supabaseConfig = getSupabaseConfig();
+    if (!supabaseConfig.valid) {
       return NextResponse.json(
         {
           error:
-            "Supabase is not configured yet. Please add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (or SUPABASE_SERVICE_ROLE_KEY) in environment variables and run supabase/schema.sql.",
+            supabaseConfig.reason ||
+            "Database connection is not configured yet. Please send your requirement via WhatsApp or Email below.",
+          code: "SUPABASE_NOT_CONFIGURED",
         },
         { status: 503 }
       );
@@ -60,8 +79,7 @@ export async function POST(request: Request) {
 
     const supabase = getSupabaseServerClient();
     const quoteRef = generateQuoteRef();
-
-    const { error } = await supabase.from("boq_inquiries").insert({
+    const record = {
       quote_ref: quoteRef,
       company_name: companyName,
       contact_person: contactPerson,
@@ -72,15 +90,45 @@ export async function POST(request: Request) {
       estimated_volume: estimatedVolume || null,
       boq_notes: boqNotes || null,
       status: "new",
-    });
+    };
+
+    let { error } = await supabase.from("boq_inquiries").insert(record);
+
+    if (error && isNetworkFetchError(error)) {
+      await new Promise((resolve) => setTimeout(resolve, 350));
+      ({ error } = await supabase.from("boq_inquiries").insert(record));
+    }
 
     if (error) {
-      console.error("Supabase BOQ insert error:", error);
+      let host = "unknown";
+      try {
+        host = new URL(supabaseConfig.url).host;
+      } catch {
+        // Ignore parse failure; handled above
+      }
+      console.error("Supabase BOQ insert error:", {
+        host,
+        code: error.code,
+        message: error.message,
+        details: error.details,
+      });
+
+      if (isNetworkFetchError(error)) {
+        return NextResponse.json(
+          {
+            error:
+              "Unable to reach our database server right now (the Supabase project may be paused or unreachable). Please submit your inquiry directly via WhatsApp or Email below.",
+            code: "SUPABASE_UNREACHABLE",
+          },
+          { status: 503 }
+        );
+      }
+
       return NextResponse.json(
         {
           error:
             error.message ||
-            "Failed to record BOQ inquiry in Supabase. Ensure the boq_inquiries table and RLS policy exist.",
+            "Failed to record BOQ inquiry. Please submit directly via WhatsApp or Email below.",
         },
         { status: 500 }
       );
