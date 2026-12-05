@@ -147,7 +147,7 @@ export function BoqInquirySection({
                 Estimation &amp; Commercial Desk
               </span>
               <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 uppercase">
-                Submit Your BOQ or Project Requirement
+                Submit Your Inquiry or Project Requirement
               </h2>
               <p className="text-sm text-steel-700 mt-2 leading-relaxed">
                 Share your required tonnage, roof area (in sq. ft. or sq. mtr.),
