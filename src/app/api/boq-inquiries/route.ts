@@ -150,7 +150,7 @@ export async function POST(request: Request) {
         return NextResponse.json(
           {
             error:
-              "Online BOQ form permissions are being updated. Please submit your requirement directly via WhatsApp or Email below.",
+              "Online inquiry submission is temporarily unavailable. Please submit your requirement directly via WhatsApp or Email below.",
             code: "SUPABASE_PERMISSION_DENIED",
           },
           { status: 500 }
