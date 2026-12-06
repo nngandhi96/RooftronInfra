@@ -27,9 +27,9 @@ export function CorporateProfile() {
               </strong>{" "}
               From sourcing to supply, we deliver quality, reliability and
               performance under one roof.
-            </p>
-            <p className="text-sm sm:text-base text-steel-700 leading-relaxed">
-              <strong>With Ethics, Transparency and Collaboration.</strong>
+              <strong className="block">
+                With Ethics, Transparency and Collaboration.
+              </strong>
             </p>
             <p className="text-sm sm:text-base text-steel-700 leading-relaxed">
               We operate as a comprehensive trading, supplier, wholesale
