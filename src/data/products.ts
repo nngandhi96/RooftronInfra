@@ -706,7 +706,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
   {
     id: "erw-pipes",
     eyebrow: "Welcome To Rooftron Infra",
-    headline: "Engineered for Endurance, Delivered for Trust",
+    headline: "Engineered for Endurance, Delivered with Trust",
     subtitle:
       "Solar mount structures, high-tensile fasteners, and complete industrial roofing & insulation packages.",
     image: "/images/hero/slide-5-erw-pipes.jpg",
