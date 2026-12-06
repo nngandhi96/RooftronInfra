@@ -96,10 +96,32 @@ export async function POST(request: Request) {
 
     const supabase = getSupabaseServerClient();
     const quoteRef = generateQuoteRef();
-    const record = {
+    const fallbackValues: Record<string, string> = {
+      full_name: contactPerson,
+      name: contactPerson,
+      customer_name: contactPerson,
+      client_name: contactPerson,
+      company: companyName,
+      city: siteLocation,
+      state: siteLocation,
+      location: siteLocation,
+      address: siteLocation,
+      product: primaryProduct,
+      service: primaryProduct,
+      quantity: estimatedVolume || "Not specified",
+      volume: estimatedVolume || "Not specified",
+      message: boqNotes || `${primaryProduct} - ${siteLocation}`,
+      notes: boqNotes || `${primaryProduct} - ${siteLocation}`,
+      requirements: boqNotes || `${primaryProduct} - ${siteLocation}`,
+      subject: `Quote Inquiry: ${primaryProduct}`,
+      mobile: phone,
+    };
+
+    const record: Record<string, string | null> = {
       quote_ref: quoteRef,
       company_name: companyName,
       contact_person: contactPerson,
+      full_name: contactPerson,
       phone,
       email,
       site_location: siteLocation,
@@ -116,6 +138,33 @@ export async function POST(request: Request) {
       if (!error || !isTransientUpstreamError(error)) break;
       await new Promise((resolve) => setTimeout(resolve, delayMs));
       ({ error } = await supabase.from("boq_inquiries").insert(record));
+    }
+
+    for (let attempt = 0; attempt < 6 && error; attempt++) {
+      const msg = error.message ?? "";
+      const missingColMatch =
+        error.code === "PGRST204"
+          ? msg.match(/Could not find the '([^']+)' column/i)
+          : null;
+      const notNullColMatch =
+        error.code === "23502"
+          ? msg.match(/null value in column "([^"]+)"/i)
+          : null;
+
+      if (missingColMatch) {
+        const missingCol = missingColMatch[1];
+        if (!(missingCol in record)) break;
+        delete record[missingCol];
+        ({ error } = await supabase.from("boq_inquiries").insert(record));
+      } else if (notNullColMatch) {
+        const requiredCol = notNullColMatch[1];
+        if (record[requiredCol]) break;
+        record[requiredCol] =
+          fallbackValues[requiredCol] || boqNotes || primaryProduct || contactPerson;
+        ({ error } = await supabase.from("boq_inquiries").insert(record));
+      } else {
+        break;
+      }
     }
 
     if (error) {
