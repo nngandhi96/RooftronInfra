@@ -113,10 +113,7 @@ export function Footer({ onSelectProduct }: FooterProps) {
             &copy; 2026 Rooftron Infra Solution Private Limited. All Rights
             Reserved.
           </div>
-          <div>
-            Incorporated in Patna, Bihar (MCA Reg. Date:{" "}
-            {COMPANY_INFO.incorporationShort})
-          </div>
+          <div>Incorporated in Patna, Bihar</div>
         </div>
       </div>
     </footer>

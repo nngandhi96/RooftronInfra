@@ -4,8 +4,6 @@ export const COMPANY_INFO = {
   subBrand: "INFRA SOLUTION PVT. LTD.",
   tagline: "BUILT TO PROTECT. ENGINEERED TO LAST.",
   cin: "U43292BR2026PTC089582",
-  incorporationDate: "November 17, 2026",
-  incorporationShort: "17 Nov 2026",
   domain: "www.rooftroninfra.com",
   domainShort: "rooftroninfra.com",
   email: "sales@rooftroninfra.com",
@@ -21,17 +19,7 @@ export const COMPANY_INFO = {
 
 export const OPERATIONAL_PILLARS = [
   {
-    title: "01. Custom Design",
-    description:
-      "STAAD.Pro & Tekla-aligned structural detailing tailored for regional wind loads (IS 875) & seismic zones.",
-  },
-  {
-    title: "02. Mill-Certified Steel",
-    description:
-      "Sourced from prime integrated steel mills with full Mill Test Certificates (MTC) for yield strength & zinc coating.",
-  },
-  {
-    title: "03. Turnkey Supply",
+    title: "Turnkey Supply",
     description:
       "Single-window supply of primary frames, roof sheets, fasteners, flashings, and safety accessories.",
   },

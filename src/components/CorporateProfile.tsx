@@ -42,8 +42,8 @@ export function CorporateProfile() {
               quality products, competitive pricing and dependable service.
             </p>
 
-            {/* 3 Core Operational Pillars */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+            {/* Core Operational Highlight */}
+            <div className="grid grid-cols-1 gap-4 pt-3">
               {OPERATIONAL_PILLARS.map((pillar) => (
                 <div
                   key={pillar.title}
@@ -86,14 +86,6 @@ export function CorporateProfile() {
                   </span>
                   <span className="font-mono font-bold text-roofblue-600">
                     {COMPANY_INFO.cin}
-                  </span>
-                </div>
-                <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <span className="text-steel-700 font-medium">
-                    Date of Incorporation
-                  </span>
-                  <span className="font-semibold text-steel-900">
-                    {COMPANY_INFO.incorporationDate}
                   </span>
                 </div>
                 <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
