@@ -55,3 +55,20 @@ export interface BoqInquiryResponse {
   siteLocation: string;
   createdAt: string;
 }
+
+export type InquiryStatus = "new" | "in_review" | "quoted" | "closed";
+
+export interface AdminInquiryRecord {
+  id: string;
+  quote_ref: string;
+  company_name: string;
+  contact_person: string;
+  phone: string;
+  email: string;
+  site_location: string;
+  primary_product: string;
+  estimated_volume: string | null;
+  boq_notes: string | null;
+  status: InquiryStatus;
+  created_at: string;
+}
