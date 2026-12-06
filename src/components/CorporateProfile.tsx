@@ -29,6 +29,9 @@ export function CorporateProfile() {
               performance under one roof.
             </p>
             <p className="text-sm sm:text-base text-steel-700 leading-relaxed">
+              <strong>With Ethics, Transparency and Collaboration.</strong>
+            </p>
+            <p className="text-sm sm:text-base text-steel-700 leading-relaxed">
               We operate as a comprehensive trading, supplier, wholesale
               distribution and retail enterprise, offering reliable product
               sourcing and seamless supply solutions. With efficient road
