@@ -113,7 +113,23 @@ export function Footer({ onSelectProduct }: FooterProps) {
             &copy; 2026 Rooftron Infra Solution Private Limited. All Rights
             Reserved.
           </div>
-          <div>Incorporated in Patna, Bihar</div>
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>Incorporated in Patna, Bihar</span>
+            <span aria-hidden="true" className="text-slate-600">
+              &bull;
+            </span>
+            <span>
+              Created &amp; Maintained by{" "}
+              <a
+                href="https://mmvash.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-white hover:text-safety-400 underline underline-offset-2 transition-colors"
+              >
+                MakeMyVash
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </footer>
