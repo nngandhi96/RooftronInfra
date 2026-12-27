@@ -4,6 +4,7 @@ export const COMPANY_INFO = {
   subBrand: "INFRA SOLUTION PVT. LTD.",
   tagline: "BUILT TO PROTECT. ENGINEERED TO LAST.",
   cin: "U43292BR2026PTC089582",
+  gstin: "10AAQCR5367L1ZX",
   domain: "www.rooftroninfra.com",
   domainShort: "rooftroninfra.com",
   email: "sales@rooftroninfra.com",

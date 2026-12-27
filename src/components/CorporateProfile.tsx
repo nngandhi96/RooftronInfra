@@ -89,11 +89,9 @@ export function CorporateProfile() {
                   </span>
                 </div>
                 <div className="px-5 py-3.5 flex flex-col sm:flex-row sm:justify-between gap-1">
-                  <span className="text-steel-700 font-medium">
-                    Official Domain
-                  </span>
-                  <span className="font-semibold text-steel-900">
-                    {COMPANY_INFO.domain}
+                  <span className="text-steel-700 font-medium">GSTIN</span>
+                  <span className="font-mono font-bold text-navy-900">
+                    {COMPANY_INFO.gstin}
                   </span>
                 </div>
                 <div className="px-5 py-3.5 flex flex-col gap-1">
