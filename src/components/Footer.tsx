@@ -31,7 +31,7 @@ export function Footer({ onSelectProduct }: FooterProps) {
             <div className="pt-1 text-xs font-mono text-slate-300">
               CIN: {COMPANY_INFO.cin}
               <br />
-              Domain: {COMPANY_INFO.domainShort}
+              GSTIN: {COMPANY_INFO.gstin}
             </div>
           </div>
 
