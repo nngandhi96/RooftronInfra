@@ -135,13 +135,6 @@ const ICON_MAP: Record<string, ReactNode> = {
       <path d="M16 8v32M24 8v32M32 8v32M8 16h32M8 24h32M8 32h32" />
     </>
   ),
-  "glass-wool-insulation": (
-    <>
-      <circle cx="15" cy="24" r="9" />
-      <circle cx="15" cy="24" r="3" />
-      <path d="M15 15h24v18H15M22 21c3 2 6-2 9 0" />
-    </>
-  ),
   "rock-wool-insulation": (
     <>
       <rect x="6" y="12" width="36" height="10" />

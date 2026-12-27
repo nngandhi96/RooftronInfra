@@ -5,7 +5,7 @@ import type {
 } from "@/types/product";
 
 export const CATEGORY_FILTERS: readonly CategoryFilter[] = [
-  { id: "all", label: "All Products (23)" },
+  { id: "all", label: "All Products (22)" },
   { id: "peb", label: "Structures" },
   { id: "roofing", label: "Roofing & Cladding" },
   { id: "insulation", label: "All Types Insulation" },
@@ -474,33 +474,6 @@ export const PRODUCTS: readonly Product[] = [
     ],
     applications:
       "Under-Deck Roof Insulation Support, Machine Guarding, Fencing & Cage Partitions.",
-  },
-  {
-    id: "glass-wool-insulation",
-    name: "Glass Wool Insulation",
-    category: "insulation",
-    categoryLabel: "All Types Insulation",
-    isCode: "IS 8183 / ASTM C553",
-    image: "/images/products/glass-wool-insulation.jpg",
-    summary:
-      "Resin-bonded lightweight fibreglass wool rolls and boards with FSK aluminium foil facing for PEB under-deck roofing.",
-    specs: [
-      ["Density Options", "16 kg/m³, 24 kg/m³, 32 kg/m³ & 48 kg/m³"],
-      [
-        "Roll Thickness",
-        "25 mm, 50 mm, 75 mm & 100 mm (Width: 1.2 m)",
-      ],
-      [
-        "Facing Options",
-        "Reinforced Aluminium Foil (FSK), WMPVR & Unfaced",
-      ],
-      [
-        "Fire & Thermal",
-        "Non-Combustible (Class 0 / Euroclass A1) | k = 0.033 W/m·K",
-      ],
-    ],
-    applications:
-      "PEB Under-Deck Roof Insulation, HVAC Duct Wrap, Acoustic Wall Cavities.",
   },
   {
     id: "rock-wool-insulation",

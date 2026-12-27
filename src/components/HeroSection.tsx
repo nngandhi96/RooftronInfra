@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { HERO_SLIDES } from "@/data/products";
+import { HERO_SLIDES, PRODUCTS } from "@/data/products";
 
 interface HeroSectionProps {
   onSelectProduct: (productId: string) => void;
@@ -142,7 +142,7 @@ export function HeroSection({ onSelectProduct }: HeroSectionProps) {
                 href="#products"
                 className="bg-white/10 hover:bg-white/20 border border-white/35 text-white font-display font-bold uppercase tracking-wider text-sm sm:text-base px-6 py-3 rounded-full transition-colors"
               >
-                Explore 23 Product Lines
+                Explore {PRODUCTS.length} Product Lines
               </a>
 
               <button
