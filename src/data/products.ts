@@ -6,7 +6,7 @@ import type {
 
 export const CATEGORY_FILTERS: readonly CategoryFilter[] = [
   { id: "all", label: "All Products (23)" },
-  { id: "peb", label: "PEB & Structures" },
+  { id: "peb", label: "Structures" },
   { id: "roofing", label: "Roofing & Cladding" },
   { id: "insulation", label: "All Types Insulation" },
   { id: "pipes", label: "Pipes, Coils & Solar" },
@@ -44,7 +44,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "sheds",
     name: "Industrial Shed",
     category: "peb",
-    categoryLabel: "PEB & Structures",
+    categoryLabel: "Structures",
     isCode: "IS 800 / IS 875",
     image: "/images/products/industrial-shed.jpg",
     summary:
@@ -392,7 +392,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "turbo-vents",
     name: "Turbo Vents",
     category: "peb",
-    categoryLabel: "PEB & Structures",
+    categoryLabel: "Structures",
     isCode: "IS 277 / SS 304 / Al",
     image: "/images/products/turbo-vents.jpg",
     summary:
@@ -452,7 +452,7 @@ export const PRODUCTS: readonly Product[] = [
     id: "wire-welded-mesh",
     name: "Wire / Welded Mesh",
     category: "peb",
-    categoryLabel: "PEB & Structures",
+    categoryLabel: "Structures",
     isCode: "IS 1566 / IS 4948",
     image: "/images/products/wire-welded-mesh.webp",
     summary:
